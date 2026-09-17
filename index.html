@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你好，Codex！</title>
+<style>
+  :root {
+    --bg-1: #eef2ff;
+    --bg-2: #e0f2fe;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 26px 30px;
+    text-align: center;
+    box-shadow: 0 18px 40px -18px rgba(30, 41, 59, 0.28);
+    animation: rise 0.6s ease-out both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+    box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.9);
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .bio {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    margin: 22px 0 0;
+  }
+
+  .tags li {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 26px 0 22px;
+    border: 0;
+  }
+
+  button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.85);
+  }
+
+  button:hover {
+    filter: brightness(1.06);
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  button:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.4);
+    outline-offset: 2px;
+  }
+
+  .message {
+    min-height: 60px;
+    margin: 18px 0 0;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease;
+  }
+
+  .message.is-empty {
+    color: var(--muted);
+  }
+
+  .tip {
+    margin: 18px 0 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 360px) {
+    .card {
+      padding: 28px 18px 24px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      animation: none;
+    }
+
+    button {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar" aria-hidden="true">DD</div>
+    <h1>你好，Codex！</h1>
+    <p class="name">DD</p>
+    <p class="bio">我正在学习用 Codex 写代码</p>
+
+    <ul class="tags">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <hr class="divider">
+
+    <button type="button" id="cheerBtn">给我一句鼓励</button>
+    <p class="message is-empty" id="message" role="status" aria-live="polite">点击按钮，收获一点力量。</p>
+    <p class="tip">这是我的第一张 Codex 名片</p>
+  </main>
+
+  <script>
+    (function () {
+      var encouragements = [
+        "你已经在路上了，这比什么都重要。",
+        "报错不是失败，是代码在告诉你更多信息。",
+        "每天写一点点，三个月后你会惊讶。",
+        "先让它跑起来，再让它变漂亮。",
+        "看不懂的代码，读第二遍就会熟悉一点。",
+        "你写的每一行，都在替你积累底气。",
+        "慢慢来，比较快。",
+        "能坚持打开编辑器的人，已经赢过很多人了。",
+        "把大问题拆小，每个小问题都不难。",
+        "今天搞定的这个 bug，明天就是你的经验。"
+      ];
+
+      var button = document.getElementById("cheerBtn");
+      var message = document.getElementById("message");
+      var lastIndex = -1;
+
+      button.addEventListener("click", function () {
+        var index = Math.floor(Math.random() * encouragements.length);
+
+        // 避免连续两次显示同一句
+        if (encouragements.length > 1 && index === lastIndex) {
+          index = (index + 1) % encouragements.length;
+        }
+        lastIndex = index;
+
+        message.classList.remove("is-empty");
+        message.textContent = encouragements[index];
+      });
+    })();
+  </script>
+</body>
+</html>
